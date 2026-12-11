@@ -799,9 +799,9 @@ navigator.clipboard.writeText(ACCOUNT).then(done, fallback);
 
 <section id="form" style="max-width:680px;margin:32px auto;padding:28px 22px;background:#fffaf0;border:1px solid #d8c49a;border-radius:16px;font-family:'Noto Serif TC',serif;color:#3d2c1e">
 <h2 style="text-align:center;color:#a93226;letter-spacing:.2em">七佛燈點燈報名</h2>
-<p style="text-align:center">農曆初一剩 7 位・農曆十五剩 7 位（每場限額 7 位）</p>
+<p style="text-align:center">下一場農曆冬月十五（12月23日）剩 7 位（每場限額 7 位）</p>
 <form id="signupForm">
-<label>參加場次<br><select required name="entry.1317555434" style="width:100%;padding:12px;margin:6px 0 16px;font-size:17px"><option value="">請選擇</option><option>農曆初一（單場 333 元）</option><option>農曆十五（單場 333 元）</option><option>初一＋十五兩場（666 元）</option></select></label>
+<label>參加場次<br><select required name="entry.1317555434" style="width:100%;padding:12px;margin:6px 0 16px;font-size:17px"><option value="">請選擇</option><option data-date="2026-12-23">農曆冬月十五（12月23日，單場 333 元）</option><option data-date="2027-01-08">農曆臘月初一（1月8日，單場 333 元）</option><option data-date="2027-01-22">農曆臘月十五（1月22日，單場 333 元）</option><option data-date="2027-02-06">農曆正月初一（2月6日，單場 333 元）</option><option data-date="2027-02-20">農曆正月十五（2月20日，單場 333 元）</option><option>初一＋十五兩場（666 元）</option></select></label>
 <label>功德主姓名<br><input required name="entry.794892487" style="width:100%;padding:12px;margin:6px 0 16px;font-size:17px;box-sizing:border-box"></label>
 <label>電話<br><input required type="tel" name="entry.335128596" style="width:100%;padding:12px;margin:6px 0 16px;font-size:17px;box-sizing:border-box"></label>
 <label>地址<br><input required name="entry.1961606118" style="width:100%;padding:12px;margin:6px 0 16px;font-size:17px;box-sizing:border-box"></label>
@@ -815,5 +815,5 @@ navigator.clipboard.writeText(ACCOUNT).then(done, fallback);
 document.getElementById('signupForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;const msg=document.getElementById('signupMsg');msg.textContent='送出中…';
 try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScVVJeCEMdPAo_9s6dN8rNuyvjA28OqhjEDmzRKNmABjeGhqA/formResponse',{method:'POST',mode:'no-cors',body:new FormData(f)});msg.textContent='報名已送出，感恩您。我們確認匯款後會與您聯繫。';f.reset();}catch(err){msg.textContent='送出失敗，請私訊聯繫我們。';}});
 </script>
-</body>
+<script>document.querySelectorAll('option[data-date]').forEach(o=>{if(new Date(o.dataset.date+'T23:59:59')<new Date())o.remove()});</script></body>
 </html>
